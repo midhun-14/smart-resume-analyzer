@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Smart Resume Analyzer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="masthead">
+        <div class="wrap brand">Smart Resume Analyzer</div>
+    </header>
+
+    <main class="wrap">
+        <a href="{{ url_for('history') }}" class="history-link">View analysis history</a>
+        <h1>{{ "Resume diagnostic report" if text else "Review your resume" }}</h1>
+
+        <form method="post" enctype="multipart/form-data" class="upload">
+            <div class="file-field">
+                <label for="resume">Upload your resume</label>
+                <p id="file-help">Choose a PDF with selectable text or a Word document (.docx).</p>
+                <input id="resume" name="resume" type="file" accept=".pdf,.docx"
+                       aria-describedby="file-help" required>
+            </div>
+
+            <div>
+                <label for="role">Target job role</label><br>
+                <select id="role" name="role" required>
+                    {% for name in roles %}
+                        <option value="{{ name }}" {% if name == role %}selected{% endif %}>
+                            {{ name }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <button type="submit">Analyze resume</button>
+        </form>
+
+        {% if error %}
+            <p class="error" role="alert">{{ error }}</p>
+        {% endif %}
+
+        {% if text %}
+            <button type="button" class="print-report" onclick="window.print()">
+                Save report as PDF
+            </button>
+            <div class="report">
+                <section class="score-card">
+                    <h2>Completeness score</h2>
+                    <p class="score">{{ score }}<small>/100</small></p>
+                    <progress value="{{ score }}" max="100"
+                              aria-label="Resume completeness">{{ score }}%</progress>
+
+                    {% if missing %}
+                        <h3>Could not detect</h3>
+                        <ul>
+                            {% for item in missing %}
+                                <li>{{ item }}</li>
+                            {% endfor %}
+                        </ul>
+                    {% else %}
+                        <p>All five completeness checks passed.</p>
+                    {% endif %}
+
+                    <hr>
+
+                    <h2>{{ role }} skills</h2>
+                    <p><strong>{{ match.found|length }} of {{ match.total }}</strong>
+                       role keywords found.</p>
+
+                    <h3>Found in your resume</h3>
+                    <p>{{ match.found|join(", ") or "None of the listed keywords appeared." }}</p>
+
+                    <h3>Keywords to review</h3>
+                    <p>{{ match.missing|join(", ") or "All listed keywords appeared." }}</p>
+                </section>
+
+                <section class="paper">
+                    <h2>Suggested improvements</h2>
+
+                    {% set tips = {
+                        "Email address": "Put a contact email near your name. If it is already there, check that it appears correctly in the extracted text below.",
+                        "Skills section": "Use a Skills heading and list tools you have used in coursework, projects, or work.",
+                        "Education section": "Under Education, include your degree, institution, and graduation year or expected year.",
+                        "Projects section": "Under Projects, give one project title, name the tools you used, and describe what you built or achieved.",
+                        "Experience section": "If you have internship, volunteer, or work experience, group it under Experience and describe one contribution."
+                    } %}
+
+                    <ul>
+                        {% for item in missing %}
+                            <li>{{ tips[item] }}</li>
+                        {% endfor %}
+
+                        {% if match.missing %}
+                            <li>
+                                For {{ role }}, review these keywords:
+                                <strong>{{ match.missing|join(", ") }}</strong>.
+                                If you have used one, mention it in a bullet that explains
+                                what you did with it.
+                            </li>
+                        {% endif %}
+
+                        {% if not missing and not match.missing %}
+                            <li>
+                                All tracked sections and role keywords appeared.
+                                Strengthen one project or experience bullet by describing
+                                a concrete result.
+                            </li>
+                        {% endif %}
+                    </ul>
+                    {% include "career_guidance.html" %}
+                    <h3>Extracted resume text</h3>
+                    <pre>{{ text }}</pre>
+                </section>
+            </div>
+        {% endif %}
+    </main>
+</body>
+</html>

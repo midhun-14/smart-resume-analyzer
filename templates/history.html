@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Analysis history | Smart Resume Analyzer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="masthead">
+        <div class="wrap brand">Smart Resume Analyzer</div>
+    </header>
+
+    <main class="wrap">
+        <a href="{{ url_for('home') }}">← Back to analyzer</a>
+        <h1>Analysis history</h1>
+
+        {% if records %}
+            <section class="paper" style="overflow-x: auto">
+                <table class="history-table">
+                    <caption>Latest {{ records|length }} saved analyses</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Date (UTC)</th>
+                            <th scope="col">Target role</th>
+                            <th scope="col">Score</th>
+                            <th scope="col">Skills found</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for record in records %}
+                            <tr>
+                                <td>{{ record.created_at }}</td>
+                                <td>{{ record.role }}</td>
+                                <td>{{ record.score }}/100</td>
+                                <td>{{ record.skills|join(", ") or "None detected" }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </section>
+        {% else %}
+            <p>Your first result will appear here after you analyze a resume.</p>
+        {% endif %}
+    </main>
+</body>
+</html>

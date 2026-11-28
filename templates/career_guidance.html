@@ -1,0 +1,74 @@
+{% set guidance = {
+    "Web Developer": {
+        "HTML": ("structure web pages", "Build a portfolio page with headings, navigation, and a contact form."),
+        "CSS": ("style pages for different screen sizes", "Make your portfolio readable on both a phone and a laptop using Flexbox or Grid."),
+        "JavaScript": ("add interactive behavior to a page", "Add form validation that displays a useful message beside each invalid field."),
+        "Git": ("track and share code changes", "Put your portfolio in a Git repository and commit each feature with a clear message."),
+        "React": ("build interfaces from reusable components", "Turn your portfolio projects into reusable cards and add a category filter.")
+    },
+    "Data Analyst": {
+        "Excel": ("organize and summarize spreadsheet data", "Clean a sales spreadsheet and build a pivot table showing monthly revenue."),
+        "SQL": ("query and combine structured data", "Join an orders table to a customers table and calculate sales by region."),
+        "Python": ("automate data cleaning and analysis", "Use pandas to clean a CSV and chart one trend you find."),
+        "Power BI": ("build interactive business dashboards", "Create a dashboard with a monthly revenue chart and a region filter."),
+        "Tableau": ("communicate trends through visualizations", "Build a dashboard that answers one business question and explain the takeaway.")
+    },
+    "AI Engineer": {
+        "Python": ("write data-processing and model-training scripts", "Write a script that loads a dataset and prepares training and test data."),
+        "Machine Learning": ("train and evaluate predictive models", "Train a baseline classifier and report its performance on held-out data."),
+        "PyTorch": ("build and train neural networks", "Train a small image classifier and inspect a few examples it gets wrong."),
+        "TensorFlow": ("develop neural-network models", "Build a small Keras model and plot its training and validation loss."),
+        "NLP": ("work with text data", "Build a text classifier and compare its predictions with a simple keyword baseline.")
+    },
+    "Cloud Engineer": {
+        "Linux": ("work with servers and command-line tools", "Run a local web service and use logs to diagnose a startup error."),
+        "Docker": ("package applications into containers", "Write a Dockerfile for a small Flask app and run it locally."),
+        "AWS": ("work with cloud infrastructure", "Draw an AWS architecture for your app and explain the purpose of each service."),
+        "Terraform": ("describe infrastructure in code", "Write a small Terraform configuration and inspect the plan before applying it."),
+        "Kubernetes": ("manage containerized applications", "Deploy a container to a local Kubernetes cluster and test a rolling update.")
+    }
+} %}
+
+{% set plan = guidance.get(role, {}) %}
+
+{% if plan %}
+    <section aria-labelledby="career-heading">
+        <h2 id="career-heading">Your path to {{ role }}</h2>
+
+        <h3>What your listed skills can help you do</h3>
+        {% if match.found %}
+            <ul>
+                {% for skill, detail in plan.items() if skill in match.found %}
+                    <li><strong>{{ skill }}</strong> can help you {{ detail[0] }}.</li>
+                {% endfor %}
+            </ul>
+
+            {% if role == "Web Developer" and "HTML" in match.found and "CSS" in match.found %}
+                <p>HTML and CSS work together. A responsive portfolio page would
+                   demonstrate how you structure and style a site.</p>
+            {% endif %}
+        {% else %}
+            <p>We couldn’t identify any of the five tracked {{ role }} skills in
+               your resume. If you’ve used one in coursework or a project,
+               describe what you built with it.</p>
+        {% endif %}
+
+        <h3>What to learn next</h3>
+        {% if match.missing %}
+            <p>These skills were missing from the extracted text. If you already
+               use one, add a real example to your resume. For skills that are new
+               to you, start with the first activity below.</p>
+
+            <ol>
+                {% for skill, detail in plan.items() if skill in match.missing %}
+                    <li><strong>{{ skill }}</strong> — {{ detail[1] }}</li>
+                {% endfor %}
+            </ol>
+        {% else %}
+            <p>Your resume mentions all five tracked skills for this role.
+               Choose a project that uses two or more of them. Add a resume
+               bullet explaining what you built, which tools you used, and
+               what the result was.</p>
+        {% endif %}
+    </section>
+{% endif %}

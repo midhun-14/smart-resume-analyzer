@@ -1,0 +1,218 @@
+:root {
+    --cream: #fef8f4;
+    --panel: #f8f3ef;
+    --espresso: #3a2a20;
+    --ink: #23160d;
+    --muted: #4e453f;
+    --clay: #875039;
+    --line: #d2c4bc;
+    --serif: "Playfair Display", Georgia, serif;
+    --sans: "Plus Jakarta Sans", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font: 1rem/1.6 var(--sans);
+}
+
+.wrap {
+    width: min(1120px, 90%);
+    margin-inline: auto;
+}
+
+.masthead {
+    border-bottom: 1px solid var(--line);
+    background: var(--panel);
+}
+
+.brand {
+    padding-block: 18px;
+    font: 600 1.4rem/1.4 var(--serif);
+}
+
+main { padding-block: clamp(32px, 5vw, 72px); }
+
+h1, h2 { font-family: var(--serif); }
+
+h1 {
+    margin: 0 0 28px;
+    font-size: clamp(2.3rem, 5vw, 3.5rem);
+    line-height: 1.1;
+    letter-spacing: -0.035em;
+}
+
+h2 { margin: 0; font-size: 1.5rem; }
+
+.upload, .score-card, .paper {
+    padding: clamp(20px, 3vw, 36px);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+}
+
+.upload {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 22px;
+    background: var(--panel);
+}
+
+.file-field { min-width: 0; }
+label { font-weight: 700; }
+.file-field p { margin: 4px 0 14px; color: var(--muted); }
+input { max-width: 100%; font: inherit; }
+
+button, input::file-selector-button {
+    padding: 11px 18px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    font: 600 0.9rem var(--sans);
+    cursor: pointer;
+}
+
+input::file-selector-button {
+    margin-right: 10px;
+    background: white;
+    color: var(--espresso);
+}
+
+button { background: var(--espresso); color: white; }
+button:hover { background: var(--clay); }
+:focus-visible { outline: 3px solid var(--clay); outline-offset: 3px; }
+
+.report {
+    display: grid;
+    grid-template-columns: minmax(240px, 1fr) minmax(0, 2fr);
+    align-items: start;
+    gap: 24px;
+    margin-top: 28px;
+}
+
+.score-card { background: var(--panel); }
+
+.score {
+    margin: 16px 0;
+    font: 600 4rem/1 var(--serif);
+    color: var(--clay);
+}
+
+.score small { font: 500 1rem var(--sans); color: var(--muted); }
+progress { width: 100%; height: 10px; accent-color: var(--clay); }
+h3 { margin: 24px 0 4px; font-size: 1rem; }
+ul { margin: 4px 0 0; padding-left: 20px; }
+li::marker { color: var(--clay); }
+
+.paper {
+    background: white;
+    box-shadow: 0 6px 20px rgb(58 42 32 / 6%);
+}
+
+.paper h2 { padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+
+pre {
+    margin: 20px 0 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font: 400 0.95rem/1.8 var(--sans);
+}
+
+.error {
+    padding: 12px 16px;
+    background: #ffdad6;
+    color: #93000a;
+    border-radius: 4px;
+}
+
+@media (max-width: 720px) {
+    .report { grid-template-columns: 1fr; }
+    .upload button { width: 100%; }
+}
+.print-report {
+    margin-top: 24px;
+}
+
+@media print {
+    @page {
+        margin: 16mm;
+    }
+
+    body {
+        background: white;
+        color: black;
+        font-size: 11pt;
+    }
+
+    .wrap {
+        width: 100%;
+    }
+
+    .upload, .print-report {
+        display: none;
+    }
+
+    main {
+        padding: 16px 0;
+    }
+
+    h1 {
+        font-size: 24pt;
+    }
+
+    .report {
+        display: block;
+        margin-top: 12px;
+    }
+
+    .score-card, .paper {
+        padding: 12px 0;
+        border: 0;
+        background: white;
+        box-shadow: none;
+    }
+
+    h2, h3 {
+        break-after: avoid;
+    }
+
+    pre {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+    }
+}
+.history-link {
+    display: inline-block;
+    margin-bottom: 12px;
+    color: var(--clay);
+}
+
+.history-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.history-table caption {
+    padding-bottom: 12px;
+    text-align: left;
+    font-weight: 600;
+}
+
+.history-table th,
+.history-table td {
+    padding: 12px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+}
+
+.history-table th {
+    background: var(--panel);
+}
+
+@media print {
+    .history-link { display: none; }
+}
